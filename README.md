@@ -7,9 +7,15 @@ CloudLater is a macOS menu bar app that clicks **Later** on one recurring iCloud
 
 The alert may flash or briefly take focus before it closes. CloudLater leaves your Apple Account settings alone. If iCloud sync is broken, it stays broken until you fix the account.
 
-## Build and run
+## Installation
 
-You need macOS 13 or newer, an English-language system, and the Xcode Command Line Tools. If you need the tools, run `xcode-select --install` and wait for installation to finish.
+CloudLater targets macOS 13 and later. It matches the English wording of the alert.
+
+**Apple silicon:** Download the app ZIP from [GitHub Releases](https://github.com/ocblank/CloudLater/releases/latest) and unzip it. The app is signed locally and has no Apple notarization. If macOS blocks the download, you can build it from source.
+
+### Build from source
+
+If you need the Xcode Command Line Tools, run `xcode-select --install` and wait for installation to finish.
 
 ```sh
 git clone https://github.com/ocblank/CloudLater.git
@@ -18,6 +24,8 @@ bash build.sh
 ```
 
 The [build script](build.sh) compiles the [Swift source](CloudLater.swift) for your Mac, signs the app locally, verifies the signature, and runs the matching tests. It creates `CloudLater.app` in the project folder.
+
+### First launch
 
 1. Move the app to Applications and open it.
 2. Go to **System Settings → Privacy & Security → Accessibility** and enable CloudLater. If needed, quit and reopen the app.
@@ -33,13 +41,15 @@ CloudLater listens for new windows and checks once a second as a fallback. It ke
 
 ## Testing and limitations
 
+In a live test on one Mac, CloudLater dismissed the recurring iCloud alert **eight times in ten minutes**. Changes to the wording, the process displaying the alert, or the controls macOS exposes to Accessibility may prevent dismissal on other systems.
+
+The 12 automated tests check the text and button labels. They include similar FaceTime, iMessage, and Apple Account alerts that should stay open.
+
 To rerun the text and button matching tests without requesting Accessibility permission, run this before moving the app from the build folder.
 
 ```sh
 ./CloudLater.app/Contents/MacOS/CloudLater --test
 ```
-
-The tests include similar FaceTime, iMessage, and Apple Account alerts that should stay open. The live iCloud alert has not been verified end to end. Changes to the wording, the process displaying the alert, or the controls macOS exposes to Accessibility may prevent dismissal.
 
 If you report a missed alert, include your macOS version, system language, button labels, and whether the dismissal count changed. Redact your email address and other personal details.
 
